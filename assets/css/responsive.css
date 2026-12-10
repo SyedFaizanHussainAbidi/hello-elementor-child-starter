@@ -1,0 +1,30 @@
+/*
+ * Hello Elementor Child Starter: media queries.
+ *
+ * Loaded after custom.css. Breakpoints match Elementor's defaults
+ * (tablet up to 1024px, mobile up to 767px). If you change the breakpoints
+ * in Elementor > Site Settings > Layout, update them here too.
+ */
+
+/* Tablet: 3 and 4 column grids drop to 2 columns. */
+@media (max-width: 1024px) {
+	.hec-projects--cols-3,
+	.hec-projects--cols-4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+	:root {
+		--hec-gap: 1rem;
+	}
+
+	.hec-projects[class*="hec-projects--cols-"] {
+		grid-template-columns: 1fr;
+	}
+
+	.hec-info-box {
+		padding: 1rem;
+	}
+}
