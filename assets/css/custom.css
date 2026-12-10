@@ -1,0 +1,79 @@
+/* Hello Elementor Child Starter: custom styles. Loaded after the parent theme. */
+
+:root {
+	--hec-focus: #2563eb;
+	--hec-gap: 1.5rem;
+	--hec-radius: 8px;
+}
+
+/* Visible keyboard focus for accessibility. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+	outline: 2px solid var(--hec-focus);
+	outline-offset: 2px;
+}
+
+/* Sticky-header helper: custom.js adds .hec-scrolled to <body> after 50px. */
+.hec-scrolled .site-header,
+.hec-scrolled .elementor-location-header {
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* [hec_projects] grid. Column count changes in responsive.css. */
+.hec-projects {
+	display: grid;
+	gap: var(--hec-gap);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hec-projects--cols-1 { grid-template-columns: 1fr; }
+.hec-projects--cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hec-projects--cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.hec-projects__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--hec-radius);
+}
+
+.hec-projects__title {
+	margin: 0.75rem 0 0.25rem;
+	font-size: 1.125rem;
+}
+
+/* Info Box Elementor widget. */
+.hec-info-box {
+	padding: var(--hec-gap);
+	border: 1px solid #e5e7eb;
+	border-radius: var(--hec-radius);
+}
+
+.hec-info-box__toggle {
+	margin-top: 0.5rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--hec-focus);
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.hec-info-box__link {
+	display: inline-block;
+	margin-top: 0.75rem;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
